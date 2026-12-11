@@ -20,6 +20,8 @@ export function PublicarForm({ mascotas, yo, userId }: { mascotas: Mascota[]; yo
   const [f, setF] = useState({ tipo: "paseo" as "paseo" | "cuidado", titulo: "", descripcion: "", fecha: "", duracion: 45, colonia: yo.colonia, pago: 120 });
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
+  // La fecha por defecto depende de la zona horaria: se fija solo en el cliente para evitar errores de hidratación.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setF((prev) => (prev.fecha ? prev : { ...prev, fecha: manana() })); }, []);
   const mascota = mascotas.find((m) => m.id === mascotaId);
 
