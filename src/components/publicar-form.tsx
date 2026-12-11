@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { RequestCard } from "@/components/request-card";
@@ -17,19 +17,20 @@ function manana() {
 export function PublicarForm({ mascotas, yo, userId }: { mascotas: Mascota[]; yo: PerfilRating; userId: string }) {
   const router = useRouter();
   const [mascotaId, setMascotaId] = useState(mascotas[0]?.id ?? "");
-  const [f, setF] = useState({ tipo: "paseo" as "paseo" | "cuidado", titulo: "", descripcion: "", fecha: manana(), duracion: 45, colonia: yo.colonia, pago: 120 });
+  const [f, setF] = useState({ tipo: "paseo" as "paseo" | "cuidado", titulo: "", descripcion: "", fecha: "", duracion: 45, colonia: yo.colonia, pago: 120 });
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
+  useEffect(() => { setF((prev) => (prev.fecha ? prev : { ...prev, fecha: manana() })); }, []);
   const mascota = mascotas.find((m) => m.id === mascotaId);
 
   async function publicar(e: React.FormEvent) {
     e.preventDefault();
     if (!mascota) return;
-    if (new Date(f.fecha) < new Date()) { setError("La fecha debe ser en el futuro"); return; }
+    if (!f.fecha || new Date(f.fecha) < new Date()) { setError("La fecha debe ser en el futuro"); return; }
     setCargando(true); setError("");
     const { data, error } = await createClient().from("solicitudes").insert({
       dueno_id: userId, mascota_id: mascota.id, tipo: f.tipo, titulo: f.titulo.trim(), descripcion: f.descripcion.trim() || null,
-      fecha_hora: new Date(f.fecha).toISOString(), duracion_min: f.duracion, colonia: f.colonia, pago_mxn: f.pago,
+      fecha_hora: f.fecha ? new Date(f.fecha).toISOString() : "", duracion_min: f.duracion, colonia: f.colonia, pago_mxn: f.pago,
     }).select("id").single();
     if (error) { setError(error.message); setCargando(false); return; }
     router.push(`/solicitud/${data.id}`);
@@ -88,7 +89,7 @@ export function PublicarForm({ mascotas, yo, userId }: { mascotas: Mascota[]; yo
       </div>
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <p className="mb-2 text-sm font-extrabold text-muted">Así se verá:</p>
-        {mascota && <RequestCard s={{ id: "x", titulo: f.titulo || "Tu título aquí", tipo: f.tipo, colonia: f.colonia, fecha_hora: new Date(f.fecha).toISOString(), duracion_min: f.duracion, pago_mxn: f.pago, mascota, dueno: yo }} />}
+        {mascota && <RequestCard s={{ id: "x", titulo: f.titulo || "Tu título aquí", tipo: f.tipo, colonia: f.colonia, fecha_hora: f.fecha ? new Date(f.fecha).toISOString() : "", duracion_min: f.duracion, pago_mxn: f.pago, mascota, dueno: yo }} />}
       </aside>
     </form>
   );

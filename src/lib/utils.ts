@@ -8,6 +8,7 @@ export function mxn(n: number) {
 }
 
 export function fechaCorta(iso: string) {
+  if (!iso || Number.isNaN(new Date(iso).getTime())) return "Por definir";
   return new Intl.DateTimeFormat("es-MX", {
     weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Mexico_City",
   }).format(new Date(iso));
