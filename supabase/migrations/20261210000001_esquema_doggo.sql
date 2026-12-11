@@ -278,7 +278,7 @@ create view public.perfiles_con_rating
 with (security_invoker = true) as
 select
   p.id, p.nombre, p.colonia, p.foto_url, p.bio, p.creado_en,
-  coalesce(round(avg(r.estrellas) filter (where true), 2), 0) as promedio,
+  coalesce(round(avg(r.estrellas), 2), 0) as promedio,
   count(r.id) as total_resenas,
   coalesce(round(avg(r.estrellas) filter (where r.destinatario_id = s.paseador_id), 2), 0) as promedio_paseador,
   count(r.id) filter (where r.destinatario_id = s.paseador_id) as resenas_paseador,
