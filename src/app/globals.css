@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-cream: #fff8ee;
+  --color-cream-2: #ffefd8;
+  --color-ink: #2b1b0e;
+  --color-muted: #7a6652;
+  --color-brand: #ff7a1a;
+  --color-brand-dark: #e8650a;
+  --color-brand-soft: #ffe3c2;
+  --color-mint: #2fbf8f;
+  --color-mint-soft: #d5f5e8;
+  --font-sans: var(--font-nunito);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-nunito), system-ui, sans-serif;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+.animate-pop-in { animation: pop-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.skeleton {
+  background: linear-gradient(90deg, #ffe9cf 25%, #fff3e2 50%, #ffe9cf 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 1rem;
+}
+.card-lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.card-lift:hover { transform: translateY(-4px); box-shadow: 0 14px 34px -12px rgba(255, 122, 26, 0.35); }
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in, .animate-float, .skeleton { animation: none; }
 }
