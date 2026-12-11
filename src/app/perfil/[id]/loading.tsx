@@ -1,0 +1,2 @@
+import { Lista } from "@/components/skeletons";
+export default function Loading() { return <div className="mx-auto max-w-4xl space-y-6 pb-10"><div className="skeleton h-48 rounded-b-[3rem] rounded-t-none" /><div className="space-y-4 px-5"><div className="skeleton -mt-16 size-28 rounded-full" /><div className="skeleton h-8 w-1/3" /><div className="grid grid-cols-3 gap-3"><div className="skeleton h-28" /><div className="skeleton h-28" /><div className="skeleton h-28" /></div><Lista n={2} /></div></div>; }

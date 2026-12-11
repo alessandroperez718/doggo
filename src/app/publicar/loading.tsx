@@ -1,0 +1,2 @@
+import { Cabecera } from "@/components/skeletons";
+export default function Loading() { return <div className="mx-auto max-w-6xl space-y-6 px-5 py-8"><Cabecera /><div className="grid gap-8 lg:grid-cols-[1fr_380px]"><div className="space-y-4"><div className="skeleton h-32" /><div className="skeleton h-14" /><div className="skeleton h-28" /><div className="skeleton h-14" /></div><div className="skeleton aspect-[3/4] rounded-[2rem]" /></div></div>; }

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Banknote, CheckCircle2, Megaphone, HandHeart, Star } from "lucide-react";
+import { Banknote, CheckCircle2, Footprints, Megaphone, HandHeart, Star } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
 import { createClient } from "@/lib/supabase/server";
 import { EstadoPill, IconBubble, Photo, Stars, Vacio, btn, card } from "@/components/ui";
 import { Counter } from "@/components/counter";
@@ -39,7 +40,7 @@ export default async function MisPaseos({ searchParams }: { searchParams: Promis
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-5 py-8">
-      <h1 className="text-4xl font-black">Mis paseos</h1>
+      <PageHeader icon={Footprints} titulo="Mis paseos" texto="Tu historial, tus estrellas y el efectivo que has ganado." />
       <div className="grid grid-cols-3 gap-3 text-center">
         <div className={`${card} card-lift flex flex-col items-center gap-2 p-4`}><IconBubble icon={CheckCircle2} size="size-11" /><p className="text-3xl font-black md:text-4xl"><Counter to={completados} /></p><p className="text-xs font-bold text-muted">Paseos completados</p></div>
         <div className={`${card} card-lift flex flex-col items-center gap-2 p-4`}><IconBubble icon={Star} size="size-11" /><p className="text-3xl font-black md:text-4xl"><Counter to={Number(perfil.promedio)} decimals={1} /></p><p className="text-xs font-bold text-muted">Promedio</p></div>

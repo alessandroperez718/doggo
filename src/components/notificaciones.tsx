@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bell, HandHeart, PartyPopper } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { lanzarConfeti } from "@/lib/confetti";
 
 type Toast = { id: string; mensaje: string; tipo: string; solicitud_id: string | null };
 
@@ -18,6 +19,7 @@ export function Notificaciones() {
         .on("postgres_changes", { event: "INSERT", schema: "public", table: "notificaciones", filter: `usuario_id=eq.${data.user.id}` }, (p) => {
           const t = p.new as Toast;
           setToasts((prev) => [...prev, t]);
+          if (t.tipo === "aceptado") lanzarConfeti(110);
           setTimeout(() => setToasts((prev) => prev.filter((x) => x.id !== t.id)), 7000);
         })
         .subscribe();

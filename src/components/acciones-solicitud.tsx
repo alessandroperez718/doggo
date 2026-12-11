@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { btn, btnGhost, input } from "@/components/ui";
+import { lanzarConfeti } from "@/lib/confetti";
 
 export function Postularse({ solicitudId, userId, yaPostulado }: { solicitudId: string; userId: string; yaPostulado: string | null }) {
   const router = useRouter();
@@ -14,6 +15,7 @@ export function Postularse({ solicitudId, userId, yaPostulado }: { solicitudId: 
     setCargando(true); setError("");
     const { error } = await createClient().from("postulaciones").insert({ solicitud_id: solicitudId, paseador_id: userId, mensaje: mensaje.trim() || null });
     if (error) setError(error.code === "23505" ? "Ya te postulaste" : "No se pudo enviar tu postulación");
+    else lanzarConfeti(50);
     setCargando(false);
     router.refresh();
   }
@@ -48,7 +50,7 @@ export function AceptarBoton({ postulacionId }: { postulacionId: string }) {
       <button disabled={cargando} className={btn} onClick={async () => {
         setCargando(true);
         const { error } = await createClient().rpc("aceptar_postulacion", { p_postulacion: postulacionId });
-        if (error) setError(error.message);
+        if (error) setError(error.message); else lanzarConfeti();
         setCargando(false);
         router.refresh();
       }}>{cargando ? "Aceptando…" : "Aceptar"}</button>
@@ -65,7 +67,7 @@ export function EstadoBotones({ solicitudId, estado }: { solicitudId: string; es
     if (fn === "cancelar_solicitud" && !confirm("¿Cancelar esta solicitud?")) return;
     setCargando(true);
     const { error } = await createClient().rpc(fn, { p_solicitud: solicitudId });
-    if (error) setError(error.message);
+    if (error) setError(error.message); else if (fn === "completar_solicitud") lanzarConfeti(120);
     setCargando(false);
     router.refresh();
   }

@@ -61,3 +61,9 @@ body {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+@keyframes confeti-cae {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--dx, 0), 105vh, 0) rotate(var(--rot, 720deg)); opacity: 0.9; }
+}
+.confeti-pieza { position: fixed; top: 0; z-index: 100; pointer-events: none; animation: confeti-cae var(--dur, 2.6s) cubic-bezier(0.25, 0.6, 0.4, 1) forwards; }

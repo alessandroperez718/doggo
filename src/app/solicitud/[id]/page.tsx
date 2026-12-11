@@ -6,6 +6,7 @@ import { solicitudPorId } from "@/lib/queries";
 import { Avatar, Badges, EstadoPill, Photo, Stars, card } from "@/components/ui";
 import { AceptarBoton, EstadoBotones, Postularse } from "@/components/acciones-solicitud";
 import { ResenaForm } from "@/components/resena-form";
+import { ConfetiAlMontar } from "@/components/confeti-al-montar";
 import { duracion, fechaCorta, hace, mxn } from "@/lib/utils";
 import type { Postulacion, PerfilRating, Resena } from "@/lib/types";
 
@@ -63,6 +64,7 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
         {/* Acciones según el rol */}
         {!esDueno && s.estado === "abierta" && <Postularse solicitudId={s.id} userId={user!.id} yaPostulado={miPostulacion?.id ?? null} />}
         {!esDueno && !esPaseador && s.estado !== "abierta" && miPostulacion?.estado === "rechazada" && <p className="rounded-2xl bg-stone-100 p-4 font-bold text-muted">Esta solicitud se asignó a otra persona. ¡Hay más en Explorar!</p>}
+        {esPaseador && s.estado === "asignada" && <ConfetiAlMontar clave={s.id} />}
         {esPaseador && s.estado === "asignada" && <p className="flex items-center gap-3 rounded-3xl bg-mint-soft p-5 text-lg font-black text-emerald-800"><PartyPopper className="size-8 shrink-0" />¡Te aceptaron! Ponte de acuerdo con el dueño y cobra en efectivo al terminar.</p>}
 
         {esDueno && (s.estado === "abierta" || s.estado === "asignada") && <EstadoBotones solicitudId={s.id} estado={s.estado} />}

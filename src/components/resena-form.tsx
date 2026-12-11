@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Star } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { btn, input } from "@/components/ui";
+import { lanzarConfeti } from "@/lib/confetti";
 
 export function StarInput({ value, onChange }: { value: number; onChange: (n: number) => void }) {
   const [hover, setHover] = useState(0);
@@ -32,6 +33,7 @@ export function ResenaForm({ solicitudId, autorId, destinatarioId, nombre }: { s
     setCargando(true); setError("");
     const { error } = await createClient().from("resenas").insert({ solicitud_id: solicitudId, autor_id: autorId, destinatario_id: destinatarioId, estrellas, comentario: comentario.trim() || null });
     if (error) setError("No se pudo guardar tu reseña");
+    else lanzarConfeti(70);
     setCargando(false);
     router.refresh();
   }

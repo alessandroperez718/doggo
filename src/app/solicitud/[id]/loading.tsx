@@ -1,0 +1,1 @@
+export default function Loading() { return <div className="mx-auto grid max-w-6xl gap-8 px-5 py-8 lg:grid-cols-[1.1fr_1fr]"><div className="skeleton aspect-[4/3] rounded-[2.5rem]" /><div className="space-y-4"><div className="skeleton h-6 w-24" /><div className="skeleton h-12 w-3/4" /><div className="skeleton h-32" /><div className="skeleton h-20" /></div></div>; }
