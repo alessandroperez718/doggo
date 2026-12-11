@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Banknote, CalendarDays, Clock, MapPin } from "lucide-react";
+import { Banknote, CalendarDays, Clock, Dog, Home, Hourglass, MapPin, MessageCircle, PartyPopper, StickyNote } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { solicitudPorId } from "@/lib/queries";
 import { Avatar, Badges, EstadoPill, Photo, Stars, card } from "@/components/ui";
@@ -36,12 +36,12 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
   return (
     <div className="mx-auto grid max-w-6xl gap-8 px-5 py-8 lg:grid-cols-[1.1fr_1fr]">
       <div className="group">
-        <Photo src={s.mascota.foto_url} alt={s.mascota.nombre} className="aspect-[4/3] rounded-[2rem] shadow-xl" sizes="(max-width: 1024px) 100vw, 600px" priority />
-        {s.mascota.notas && <p className="mt-4 rounded-3xl bg-cream-2 p-4 font-semibold">📝 Notas sobre {s.mascota.nombre}: {s.mascota.notas}</p>}
+        <Photo src={s.mascota.foto_url} alt={s.mascota.nombre} className="aspect-[4/3] rounded-[2.5rem] shadow-2xl" sizes="(max-width: 1024px) 100vw, 600px" priority />
+        {s.mascota.notas && <p className="mt-4 flex gap-3 rounded-3xl bg-cream-2 p-4 font-semibold"><StickyNote className="mt-0.5 size-5 shrink-0 text-brand" /><span>Notas sobre {s.mascota.nombre}: {s.mascota.notas}</span></p>}
       </div>
       <div className="space-y-5">
-        <div className="flex items-center gap-2"><EstadoPill estado={s.estado} /><span className="text-sm font-bold text-muted">{s.tipo === "paseo" ? "🦮 Paseo" : "🏠 Cuidado"}</span></div>
-        <h1 className="text-4xl font-black leading-tight">{s.titulo}</h1>
+        <div className="flex items-center gap-2"><EstadoPill estado={s.estado} /><span className="inline-flex items-center gap-1.5 text-sm font-bold text-muted">{s.tipo === "paseo" ? <Dog className="size-4 text-brand" /> : <Home className="size-4 text-brand" />}{s.tipo === "paseo" ? "Paseo" : "Cuidado"}</span></div>
+        <h1 className="text-4xl font-black leading-tight md:text-5xl">{s.titulo}</h1>
         <p className="font-bold text-muted">{s.mascota.nombre}{s.mascota.raza ? ` · ${s.mascota.raza}` : ""}{s.mascota.tamano ? ` · ${s.mascota.tamano}` : ""}</p>
         {s.descripcion && <p>{s.descripcion}</p>}
         <ul className={`${card} grid gap-2 p-4 font-bold sm:grid-cols-2`}>
@@ -63,14 +63,14 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
         {/* Acciones según el rol */}
         {!esDueno && s.estado === "abierta" && <Postularse solicitudId={s.id} userId={user!.id} yaPostulado={miPostulacion?.id ?? null} />}
         {!esDueno && !esPaseador && s.estado !== "abierta" && miPostulacion?.estado === "rechazada" && <p className="rounded-2xl bg-stone-100 p-4 font-bold text-muted">Esta solicitud se asignó a otra persona. ¡Hay más en Explorar!</p>}
-        {esPaseador && s.estado === "asignada" && <p className="rounded-2xl bg-mint-soft p-4 text-lg font-black text-emerald-800">🎉 ¡Te aceptaron! Ponte de acuerdo con el dueño y cobra en efectivo al terminar.</p>}
+        {esPaseador && s.estado === "asignada" && <p className="flex items-center gap-3 rounded-3xl bg-mint-soft p-5 text-lg font-black text-emerald-800"><PartyPopper className="size-8 shrink-0" />¡Te aceptaron! Ponte de acuerdo con el dueño y cobra en efectivo al terminar.</p>}
 
         {esDueno && (s.estado === "abierta" || s.estado === "asignada") && <EstadoBotones solicitudId={s.id} estado={s.estado} />}
 
         {esDueno && s.estado === "abierta" && (
           <section className="space-y-3">
             <h2 className="text-2xl font-black">Postulantes ({postulaciones.length})</h2>
-            {postulaciones.length === 0 && <p className="rounded-2xl bg-white p-4 font-semibold text-muted">🕐 Aún nadie se postula. Te avisaremos al instante.</p>}
+            {postulaciones.length === 0 && <p className="flex items-center gap-3 rounded-3xl bg-white p-5 font-semibold text-muted shadow-sm"><Hourglass className="size-6 shrink-0 text-brand" />Aún nadie se postula. Te avisaremos al instante.</p>}
             {postulaciones.map((p) => {
               const pf = perfil.get(p.paseador_id);
               return (
@@ -79,12 +79,12 @@ export default async function Detalle({ params }: { params: Promise<{ id: string
                     <Link href={`/perfil/${p.paseador_id}`}><Avatar src={pf?.foto_url} name={pf?.nombre ?? "?"} size={52} /></Link>
                     <div className="flex-1">
                       <p className="font-black">{pf?.nombre}</p>
-                      <div className="flex items-center gap-3 text-sm"><Stars value={pf?.promedio_paseador ?? 0} count={pf?.resenas_paseador} /><span className="font-semibold text-muted">🦮 {pf?.paseos_completados ?? 0} paseos</span></div>
+                      <div className="flex items-center gap-3 text-sm"><Stars value={pf?.promedio_paseador ?? 0} count={pf?.resenas_paseador} /><span className="inline-flex items-center gap-1 font-semibold text-muted"><Dog className="size-4 text-brand" />{pf?.paseos_completados ?? 0} paseos</span></div>
                     </div>
                     <AceptarBoton postulacionId={p.id} />
                   </div>
                   {pf && <Badges p={pf} />}
-                  {p.mensaje && <p className="rounded-2xl bg-cream-2 p-3 text-sm">💬 {p.mensaje}</p>}
+                  {p.mensaje && <p className="flex gap-2 rounded-2xl bg-cream-2 p-3 text-sm"><MessageCircle className="mt-0.5 size-4 shrink-0 text-brand" />{p.mensaje}</p>}
                 </div>
               );
             })}

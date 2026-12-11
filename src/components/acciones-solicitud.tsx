@@ -26,7 +26,7 @@ export function Postularse({ solicitudId, userId, yaPostulado }: { solicitudId: 
 
   if (yaPostulado) return (
     <div className="space-y-3 rounded-3xl bg-mint-soft p-5 text-center">
-      <p className="text-lg font-black text-emerald-800">✅ ¡Ya te postulaste! Te avisaremos si te aceptan.</p>
+      <p className="text-lg font-black text-emerald-800">¡Ya te postulaste! Te avisaremos si te aceptan.</p>
       <button onClick={retirar} disabled={cargando} className="text-sm font-bold text-emerald-900 underline">Retirar postulación</button>
     </div>
   );
@@ -34,7 +34,7 @@ export function Postularse({ solicitudId, userId, yaPostulado }: { solicitudId: 
     <div className="space-y-3">
       <textarea className={input} rows={2} maxLength={300} placeholder="Mensaje opcional: preséntate y cuéntale por qué eres buen paseador" value={mensaje} onChange={(e) => setMensaje(e.target.value)} />
       {error && <p className="text-sm font-bold text-red-600">{error}</p>}
-      <button onClick={postular} disabled={cargando} className={`${btn} w-full py-4 text-xl`}>{cargando ? "Enviando…" : "🙋 ¡Yo puedo!"}</button>
+      <button onClick={postular} disabled={cargando} className={`${btn} w-full py-4 text-xl`}>{cargando ? "Enviando…" : "¡Yo puedo!"}</button>
     </div>
   );
 }
@@ -72,7 +72,7 @@ export function EstadoBotones({ solicitudId, estado }: { solicitudId: string; es
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap gap-3">
-        {estado === "asignada" && <button disabled={cargando} onClick={() => llamar("completar_solicitud")} className={btn}>✅ Marcar como completada</button>}
+        {estado === "asignada" && <button disabled={cargando} onClick={() => llamar("completar_solicitud")} className={btn}>Marcar como completada</button>}
         {(estado === "abierta" || estado === "asignada") && <button disabled={cargando} onClick={() => llamar("cancelar_solicitud")} className={btnGhost}>Cancelar solicitud</button>}
       </div>
       {error && <p className="text-sm font-bold text-red-600">{error}</p>}

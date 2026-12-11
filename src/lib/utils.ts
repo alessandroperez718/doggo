@@ -30,7 +30,7 @@ export function duracion(min: number) {
   return m ? `${h} h ${m} min` : `${h} h`;
 }
 
-export type Insignia = { id: string; etiqueta: string; emoji: string; color: string };
+export type Insignia = { id: string; etiqueta: string; icono: "star" | "medal" | "shield" | "sprout"; color: string };
 
 export function insignias(p: {
   promedio_paseador: number; resenas_paseador: number; paseos_completados: number;
@@ -38,12 +38,12 @@ export function insignias(p: {
 }): Insignia[] {
   const out: Insignia[] = [];
   if (p.promedio_paseador >= 4.8 && p.resenas_paseador >= 3)
-    out.push({ id: "estrella", etiqueta: "Paseador estrella", emoji: "⭐", color: "bg-amber-100 text-amber-800" });
+    out.push({ id: "estrella", etiqueta: "Paseador estrella", icono: "star", color: "bg-gradient-to-r from-amber-200 to-yellow-100 text-amber-900" });
   if (p.paseos_completados >= 10)
-    out.push({ id: "veterano", etiqueta: "Veterano", emoji: "🏅", color: "bg-mint-soft text-emerald-800" });
+    out.push({ id: "veterano", etiqueta: "Veterano", icono: "medal", color: "bg-gradient-to-r from-emerald-200 to-mint-soft text-emerald-900" });
   if (p.promedio_dueno >= 4.8 && p.resenas_dueno >= 3)
-    out.push({ id: "dueno", etiqueta: "Dueño confiable", emoji: "💚", color: "bg-sky-100 text-sky-800" });
+    out.push({ id: "dueno", etiqueta: "Dueño confiable", icono: "shield", color: "bg-gradient-to-r from-sky-200 to-sky-50 text-sky-900" });
   if (p.paseos_completados + p.paseos_como_dueno === 0)
-    out.push({ id: "nuevo", etiqueta: "Nuevo vecino", emoji: "🌱", color: "bg-brand-soft text-orange-800" });
+    out.push({ id: "nuevo", etiqueta: "Nuevo vecino", icono: "sprout", color: "bg-gradient-to-r from-orange-200 to-brand-soft text-orange-900" });
   return out;
 }

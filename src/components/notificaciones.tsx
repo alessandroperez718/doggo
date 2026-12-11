@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Bell, HandHeart, PartyPopper } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Toast = { id: string; mensaje: string; tipo: string; solicitud_id: string | null };
@@ -28,8 +29,8 @@ export function Notificaciones() {
     <div className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center gap-2 px-3">
       {toasts.map((t) => (
         <Link key={t.id} href={t.solicitud_id ? `/solicitud/${t.solicitud_id}` : "/mis-paseos"}
-          className="animate-pop-in pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl bg-ink px-5 py-3 font-bold text-white shadow-2xl">
-          <span className="text-2xl">{t.tipo === "aceptado" ? "🎉" : t.tipo === "postulacion" ? "🙋" : "🔔"}</span>
+          className="animate-pop-in pointer-events-auto flex max-w-md items-center gap-3 rounded-3xl border border-white/10 bg-ink/95 px-4 py-3 font-bold text-white shadow-2xl backdrop-blur-xl">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-gradient">{t.tipo === "aceptado" ? <PartyPopper className="size-5" /> : t.tipo === "postulacion" ? <HandHeart className="size-5" /> : <Bell className="size-5" />}</span>
           <span>{t.mensaje}</span>
         </Link>
       ))}

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Dog, Home, Send } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { RequestCard } from "@/components/request-card";
@@ -47,7 +48,7 @@ export function PublicarForm({ mascotas, yo, userId }: { mascotas: Mascota[]; yo
           <div className="flex gap-3 overflow-x-auto pb-2">
             {mascotas.map((m) => (
               <button type="button" key={m.id} onClick={() => setMascotaId(m.id)}
-                className={`group w-32 shrink-0 overflow-hidden rounded-3xl bg-white text-left shadow transition ${mascotaId === m.id ? "ring-4 ring-brand" : "opacity-80 hover:opacity-100"}`}>
+                className={`group w-32 shrink-0 overflow-hidden rounded-3xl bg-white text-left shadow transition duration-300 ${mascotaId === m.id ? "-translate-y-1 scale-105 ring-4 ring-brand shadow-xl shadow-orange-300/50" : "opacity-80 hover:-translate-y-1 hover:opacity-100"}`}>
                 <Photo src={m.foto_url} alt={m.nombre} className="aspect-square" sizes="128px" />
                 <p className="px-3 py-2 text-sm font-black">{m.nombre}</p>
               </button>
@@ -56,8 +57,8 @@ export function PublicarForm({ mascotas, yo, userId }: { mascotas: Mascota[]; yo
         </section>
         <div className="flex gap-2">
           {(["paseo", "cuidado"] as const).map((t) => (
-            <button type="button" key={t} onClick={() => setF({ ...f, tipo: t })} className={`flex-1 rounded-2xl px-4 py-3 font-extrabold transition ${f.tipo === t ? "bg-brand text-white shadow-md" : "bg-white text-muted"}`}>
-              {t === "paseo" ? "🦮 Paseo" : "🏠 Cuidado"}
+            <button type="button" key={t} onClick={() => setF({ ...f, tipo: t })} className={`flex-1 rounded-2xl px-4 py-3 font-extrabold transition duration-300 hover:-translate-y-0.5 active:scale-95 ${f.tipo === t ? "bg-brand-gradient text-white shadow-lg shadow-orange-300/50" : "bg-white text-muted shadow-sm"}`}>
+              <span className="inline-flex items-center justify-center gap-2">{t === "paseo" ? <Dog className="size-5" /> : <Home className="size-5" />}{t === "paseo" ? "Paseo" : "Cuidado"}</span>
             </button>
           ))}
         </div>
@@ -80,14 +81,14 @@ export function PublicarForm({ mascotas, yo, userId }: { mascotas: Mascota[]; yo
           <h2 className="mb-2 font-black">Pago en efectivo (MXN)</h2>
           <div className="flex flex-wrap items-center gap-2">
             {[80, 120, 150, 200].map((p) => (
-              <button type="button" key={p} onClick={() => setF({ ...f, pago: p })} className={`rounded-full px-4 py-2 font-extrabold transition ${f.pago === p ? "bg-mint text-white" : "bg-white text-muted"}`}>${p}</button>
+              <button type="button" key={p} onClick={() => setF({ ...f, pago: p })} className={`rounded-full px-4 py-2 font-extrabold transition duration-300 active:scale-95 ${f.pago === p ? "scale-110 bg-mint text-white shadow-lg shadow-emerald-300/50" : "bg-white text-muted shadow-sm hover:bg-mint-soft"}`}>${p}</button>
             ))}
             <input className={`${input} !w-28`} type="number" min={0} max={5000} value={f.pago} onChange={(e) => setF({ ...f, pago: Number(e.target.value) })} />
           </div>
           <p className="mt-1 text-xs font-semibold text-muted">El pago se acuerda y se entrega en efectivo, en persona. No hay pagos en la app.</p>
         </section>
         {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-bold text-red-600">{error}</p>}
-        <button className={`${btn} w-full text-lg`} disabled={cargando || !mascota}>{cargando ? "Publicando…" : "🚀 Publicar solicitud"}</button>
+        <button className={`${btn} w-full text-lg`} disabled={cargando || !mascota}>{cargando ? "Publicando…" : "Publicar solicitud"}{!cargando && <Send className="size-5" />}</button>
       </div>
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <p className="mb-2 text-sm font-extrabold text-muted">Así se verá:</p>

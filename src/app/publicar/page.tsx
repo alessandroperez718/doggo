@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Dog } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { PublicarForm } from "@/components/publicar-form";
 import { Vacio, btn } from "@/components/ui";
@@ -16,9 +17,9 @@ export default async function Publicar() {
   const mascotas = (m ?? []) as Mascota[];
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-5 py-8">
-      <h1 className="text-4xl font-black">Publicar solicitud 📣</h1>
+      <h1 className="text-4xl font-black">Publicar solicitud</h1>
       {mascotas.length === 0 ? (
-        <Vacio emoji="🐕" titulo="Primero registra a tu mascota" texto="Necesitamos su foto y notas para que los paseadores la conozcan.">
+        <Vacio icon={Dog} titulo="Primero registra a tu mascota" texto="Necesitamos su foto y notas para que los paseadores la conozcan.">
           <Link href="/mascotas" className={btn}>Agregar mascota</Link>
         </Vacio>
       ) : (

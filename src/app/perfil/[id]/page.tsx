@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapPin } from "lucide-react";
+import { Dog, Home, MapPin, MessageCircle, Star } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { Avatar, Badges, Stars, Vacio, btnGhost, card } from "@/components/ui";
+import { Avatar, Badges, IconBubble, Stars, Vacio, btnGhost, card } from "@/components/ui";
 import { Counter } from "@/components/counter";
 import { hace } from "@/lib/utils";
 import type { Mascota, PerfilRating, Resena } from "@/lib/types";
@@ -28,10 +28,10 @@ export default async function Perfil({ params }: { params: Promise<{ id: string 
 
   return (
     <div className="mx-auto max-w-4xl pb-10">
-      <div className="h-40 bg-gradient-to-br from-brand via-orange-400 to-amber-300 md:rounded-b-[2.5rem]" />
+      <div className="relative h-48 overflow-hidden bg-brand-gradient md:rounded-b-[3rem]"><div className="animate-blob absolute -right-10 -top-16 size-64 bg-white/20" /><div className="animate-blob absolute bottom-[-4rem] left-10 size-56 bg-amber-200/30 [animation-delay:3s]" /></div>
       <div className="-mt-16 px-5">
         <div className="flex flex-wrap items-end gap-4">
-          <div className="rounded-full bg-cream p-1"><Avatar src={perfil.foto_url} name={perfil.nombre} size={112} /></div>
+          <div className="animate-pop-in rounded-full bg-white p-1.5 shadow-2xl"><Avatar src={perfil.foto_url} name={perfil.nombre} size={120} ring="ring-brand" /></div>
           <div className="flex-1 pb-2">
             <h1 className="text-3xl font-black">{perfil.nombre}</h1>
             <p className="flex items-center gap-1 font-bold text-muted"><MapPin className="size-4 text-brand" />{perfil.colonia}</p>
@@ -43,9 +43,9 @@ export default async function Perfil({ params }: { params: Promise<{ id: string 
           {perfil.bio && <p className="text-lg">{perfil.bio}</p>}
         </div>
         <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-          <div className={`${card} p-4`}><p className="text-3xl font-black text-brand"><Counter to={Number(perfil.promedio)} decimals={1} /></p><p className="text-xs font-bold text-muted">⭐ Promedio ({perfil.total_resenas})</p></div>
-          <div className={`${card} p-4`}><p className="text-3xl font-black text-brand"><Counter to={Number(perfil.paseos_completados)} /></p><p className="text-xs font-bold text-muted">🦮 Paseos hechos</p></div>
-          <div className={`${card} p-4`}><p className="text-3xl font-black text-brand"><Counter to={Number(perfil.paseos_como_dueno)} /></p><p className="text-xs font-bold text-muted">🏠 Como dueño</p></div>
+          <div className={`${card} card-lift flex flex-col items-center gap-2 p-4`}><IconBubble icon={Star} size="size-11" /><p className="text-3xl font-black"><Counter to={Number(perfil.promedio)} decimals={1} /></p><p className="text-xs font-bold text-muted">Promedio ({perfil.total_resenas})</p></div>
+          <div className={`${card} card-lift flex flex-col items-center gap-2 p-4`}><IconBubble icon={Dog} size="size-11" /><p className="text-3xl font-black"><Counter to={Number(perfil.paseos_completados)} /></p><p className="text-xs font-bold text-muted">Paseos hechos</p></div>
+          <div className={`${card} card-lift flex flex-col items-center gap-2 p-4`}><IconBubble icon={Home} size="size-11" /><p className="text-3xl font-black"><Counter to={Number(perfil.paseos_como_dueno)} /></p><p className="text-xs font-bold text-muted">Como dueño</p></div>
         </div>
 
         {mascotas.length > 0 && (
@@ -57,7 +57,7 @@ export default async function Perfil({ params }: { params: Promise<{ id: string 
 
         <section className="mt-8 space-y-3">
           <h2 className="flex items-center gap-3 text-2xl font-black">Reseñas <Stars value={Number(perfil.promedio)} count={Number(perfil.total_resenas)} size={20} /></h2>
-          {resenas.length === 0 && <Vacio emoji="💬" titulo="Aún sin reseñas" texto="Cuando complete su primer paseo, aquí aparecerán." />}
+          {resenas.length === 0 && <Vacio icon={MessageCircle} titulo="Aún sin reseñas" texto="Cuando complete su primer paseo, aquí aparecerán." />}
           {resenas.map((r) => {
             const a = mapa.get(r.autor_id);
             return (

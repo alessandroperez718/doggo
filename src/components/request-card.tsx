@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, MapPin, CalendarDays, Banknote } from "lucide-react";
+import { Clock, MapPin, CalendarDays, Banknote, Dog, Home, Sparkles } from "lucide-react";
 import { Avatar, Photo, Stars, card } from "@/components/ui";
 import { duracion, fechaCorta, mxn } from "@/lib/utils";
 import type { SolicitudFull } from "@/lib/queries";
@@ -8,10 +8,11 @@ export function RequestCard({ s, nueva = false }: { s: Pick<SolicitudFull, "id" 
   return (
     <Link href={`/solicitud/${s.id}`} className={`${card} card-lift group animate-pop-in block overflow-hidden ${nueva ? "ring-4 ring-mint" : ""}`}>
       <div className="relative">
+        <div className="absolute inset-x-0 bottom-0 z-[1] h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
         <Photo src={s.mascota.foto_url} alt={s.mascota.nombre} className="aspect-[4/3]" />
-        <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-brand">{s.tipo === "paseo" ? "🦮 Paseo" : "🏠 Cuidado"}</span>
-        {nueva && <span className="absolute right-3 top-3 animate-pulse rounded-full bg-mint px-3 py-1 text-xs font-extrabold text-white">¡Nueva!</span>}
-        <span className="absolute bottom-3 right-3 rounded-2xl bg-brand px-3 py-1.5 text-sm font-black text-white shadow-lg">{mxn(s.pago_mxn)}</span>
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-extrabold text-brand shadow-md backdrop-blur">{s.tipo === "paseo" ? <Dog className="size-3.5" /> : <Home className="size-3.5" />}{s.tipo === "paseo" ? "Paseo" : "Cuidado"}</span>
+        {nueva && <span className="animate-ring absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-mint px-3 py-1.5 text-xs font-extrabold text-white"><Sparkles className="size-3.5" />Nueva</span>}
+        <span className="absolute bottom-3 right-3 rounded-2xl bg-brand-gradient px-3.5 py-1.5 text-sm font-black text-white shadow-xl">{mxn(s.pago_mxn)}</span>
       </div>
       <div className="space-y-2 p-4">
         <div>

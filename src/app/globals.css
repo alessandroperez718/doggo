@@ -13,33 +13,51 @@
   --font-sans: var(--font-nunito);
 }
 
+html { scroll-behavior: smooth; }
 body {
-  background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-nunito), system-ui, sans-serif;
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(900px 500px at 100% -5%, rgba(255, 122, 26, 0.14), transparent 60%),
+    radial-gradient(700px 500px at -5% 35%, rgba(47, 191, 143, 0.12), transparent 60%),
+    radial-gradient(800px 500px at 90% 90%, rgba(255, 190, 90, 0.16), transparent 60%);
+  background-attachment: fixed;
 }
+::selection { background: #ffb870; color: #2b1b0e; }
 
-@keyframes pop-in {
-  from { opacity: 0; transform: translateY(14px) scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-@keyframes shimmer {
-  to { background-position: -200% 0; }
-}
-.animate-pop-in { animation: pop-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.animate-float { animation: float 4s ease-in-out infinite; }
-.skeleton {
-  background: linear-gradient(90deg, #ffe9cf 25%, #fff3e2 50%, #ffe9cf 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s linear infinite;
-  border-radius: 1rem;
-}
-.card-lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.card-lift:hover { transform: translateY(-4px); box-shadow: 0 14px 34px -12px rgba(255, 122, 26, 0.35); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(18px) scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-10px) rotate(var(--r, 0deg)); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes blob { 0%, 100% { border-radius: 42% 58% 60% 40% / 45% 45% 55% 55%; transform: translate(0, 0) scale(1); } 50% { border-radius: 58% 42% 40% 60% / 55% 60% 40% 45%; transform: translate(18px, -14px) scale(1.06); } }
+@keyframes gradient-pan { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(47, 191, 143, 0.55); } 100% { box-shadow: 0 0 0 16px rgba(47, 191, 143, 0); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+
+.animate-pop-in { animation: pop-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-blob { animation: blob 14s ease-in-out infinite; }
+.animate-ring { animation: ring 1.6s ease-out infinite; }
+.animate-wiggle { animation: wiggle 2.4s ease-in-out infinite; transform-origin: 70% 70%; }
+.animate-marquee { animation: marquee 32s linear infinite; }
+
+.bg-brand-gradient { background-image: linear-gradient(120deg, #ff6a00, #ff8f2a 45%, #ffb347); background-size: 200% 200%; animation: gradient-pan 9s ease infinite; }
+.text-gradient { background-image: linear-gradient(120deg, #ff6a00, #ffa63d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.skeleton { background: linear-gradient(90deg, #ffe9cf 25%, #fff3e2 50%, #ffe9cf 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 1rem; }
+
+.card-lift { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease; }
+.card-lift:hover { transform: translateY(-8px) rotate(-0.4deg); box-shadow: 0 26px 50px -18px rgba(255, 106, 0, 0.45); }
+
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%); transform: translateX(-120%); transition: transform 0.7s ease; z-index: -1; }
+.btn-shine:hover::after { transform: translateX(120%); }
+
+.reveal { opacity: 0; transform: translateY(32px) scale(0.98); transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reveal.in { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-pop-in, .animate-float, .skeleton { animation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
 }

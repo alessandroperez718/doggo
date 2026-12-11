@@ -38,7 +38,7 @@ export function ResenaForm({ solicitudId, autorId, destinatarioId, nombre }: { s
 
   return (
     <form onSubmit={enviar} className="space-y-3 rounded-3xl bg-brand-soft p-5">
-      <h3 className="text-lg font-black">⭐ Califica a {nombre}</h3>
+      <h3 className="text-lg font-black">Califica a {nombre}</h3>
       <StarInput value={estrellas} onChange={setEstrellas} />
       <textarea className={input} rows={2} maxLength={400} placeholder="Cuéntanos cómo te fue (opcional)" value={comentario} onChange={(e) => setComentario(e.target.value)} />
       {error && <p className="text-sm font-bold text-red-600">{error}</p>}

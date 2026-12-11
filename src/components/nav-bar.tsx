@@ -1,17 +1,10 @@
 import Link from "next/link";
-import { Home, Search, PlusCircle, Footprints, User } from "lucide-react";
+import { PawPrint } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { Avatar } from "@/components/ui";
 import { Notificaciones } from "@/components/notificaciones";
 import { SalirBoton } from "@/components/salir-boton";
-
-const items = [
-  { href: "/", label: "Inicio", icon: Home },
-  { href: "/explorar", label: "Explorar", icon: Search },
-  { href: "/publicar", label: "Publicar", icon: PlusCircle },
-  { href: "/mis-paseos", label: "Mis paseos", icon: Footprints },
-  { href: "/perfil", label: "Perfil", icon: User },
-];
+import { NavDesktop, NavMovil } from "@/components/nav-links";
 
 export async function NavBar() {
   const supabase = await createClient();
@@ -21,44 +14,30 @@ export async function NavBar() {
   return (
     <>
       {user && <Notificaciones />}
-      <header className="sticky top-0 z-40 border-b border-orange-100 bg-cream/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-          <Link href="/" className="flex items-center gap-2 text-2xl font-black text-brand">
-            <span className="grid size-9 place-items-center rounded-full bg-brand text-lg text-white">🐾</span>
-            Doggo
+      <header className="sticky top-0 z-40 px-3 pt-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/70 bg-white/80 px-4 py-2 shadow-lg shadow-orange-900/10 backdrop-blur-xl">
+          <Link href="/" className="group flex items-center gap-2 text-2xl font-black">
+            <span className="grid size-10 place-items-center rounded-full bg-brand-gradient text-white shadow-md shadow-orange-300/60 transition group-hover:rotate-12"><PawPrint className="size-5" /></span>
+            <span className="text-gradient">Doggo</span>
           </Link>
-          <nav className="hidden items-center gap-6 font-bold text-muted md:flex">
-            {user && items.map((i) => <Link key={i.href} href={i.href} className="transition hover:text-brand">{i.label}</Link>)}
-          </nav>
+          {user && <NavDesktop />}
           <div className="flex items-center gap-3">
             {user ? (
               <>
-                <Link href="/mascotas" className="hidden text-sm font-bold text-muted hover:text-brand sm:block">Mis mascotas</Link>
-                <Link href="/perfil"><Avatar src={yo?.foto_url} name={yo?.nombre ?? "?"} size={36} /></Link>
+                <Link href="/mascotas" className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-muted transition hover:bg-brand-soft hover:text-brand lg:block">Mis mascotas</Link>
+                <Link href="/perfil"><Avatar src={yo?.foto_url} name={yo?.nombre ?? "?"} size={38} /></Link>
                 <SalirBoton />
               </>
             ) : (
               <>
-                <Link href="/login" className="font-bold text-muted hover:text-brand">Entrar</Link>
-                <Link href="/registro" className="rounded-2xl bg-brand px-4 py-2 font-extrabold text-white shadow transition hover:bg-brand-dark">Unirme</Link>
+                <Link href="/login" className="rounded-full px-4 py-2 font-extrabold text-muted transition hover:bg-brand-soft hover:text-brand">Entrar</Link>
+                <Link href="/registro" className="btn-shine rounded-full bg-brand-gradient px-5 py-2.5 font-extrabold text-white shadow-lg shadow-orange-400/40 transition hover:-translate-y-0.5">Unirme</Link>
               </>
             )}
           </div>
         </div>
       </header>
-      {user && (
-        <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-orange-100 bg-white/95 backdrop-blur md:hidden">
-          <ul className="mx-auto flex max-w-md justify-around px-2 py-2">
-            {items.map(({ href, label, icon: Icon }) => (
-              <li key={href}>
-                <Link href={href} className="flex flex-col items-center gap-0.5 rounded-2xl px-3 py-1 text-[11px] font-bold text-muted active:text-brand">
-                  <Icon className="size-6" />{label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      {user && <NavMovil />}
     </>
   );
 }

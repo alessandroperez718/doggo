@@ -1,16 +1,17 @@
 import Image from "next/image";
-import { Star } from "lucide-react";
-import { insignias, type Insignia } from "@/lib/utils";
+import { BadgeCheck, Medal, PawPrint, Sprout, Star, type LucideIcon } from "lucide-react";
+import type { Insignia } from "@/lib/utils";
+import { insignias } from "@/lib/utils";
 
-export function Photo({ src, alt, className = "", emoji = "🐶", sizes = "(max-width: 768px) 100vw, 400px", priority = false }: {
-  src?: string | null; alt: string; className?: string; emoji?: string; sizes?: string; priority?: boolean;
+export function Photo({ src, alt, className = "", sizes = "(max-width: 768px) 100vw, 400px", priority = false }: {
+  src?: string | null; alt: string; className?: string; sizes?: string; priority?: boolean;
 }) {
   return (
     <div className={`relative overflow-hidden bg-brand-soft ${className}`}>
       {src ? (
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover transition duration-500 group-hover:scale-105" />
+        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover transition duration-700 group-hover:scale-110" />
       ) : (
-        <div className="grid h-full w-full place-items-center text-6xl">{emoji}</div>
+        <div className="grid h-full w-full place-items-center bg-brand-gradient text-white"><PawPrint className="size-1/3" /></div>
       )}
     </div>
   );
@@ -19,13 +20,13 @@ export function Photo({ src, alt, className = "", emoji = "🐶", sizes = "(max-
 export function Avatar({ src, name, size = 40, ring = "ring-brand" }: { src?: string | null; name: string; size?: number; ring?: string }) {
   return (
     <span
-      className={`relative inline-block shrink-0 overflow-hidden rounded-full bg-brand-soft ring-2 ring-offset-2 ring-offset-cream ${ring}`}
+      className={`relative inline-block shrink-0 overflow-hidden rounded-full bg-brand-soft ring-[3px] ring-offset-2 ring-offset-white transition duration-300 hover:scale-105 ${ring}`}
       style={{ width: size, height: size }}
     >
       {src ? (
         <Image src={src} alt={name} fill sizes={`${size}px`} className="object-cover" />
       ) : (
-        <span className="grid h-full w-full place-items-center font-black text-brand" style={{ fontSize: size * 0.45 }}>
+        <span className="grid h-full w-full place-items-center bg-brand-gradient font-black text-white" style={{ fontSize: size * 0.45 }}>
           {name.slice(0, 1).toUpperCase()}
         </span>
       )}
@@ -34,37 +35,49 @@ export function Avatar({ src, name, size = 40, ring = "ring-brand" }: { src?: st
 }
 
 export function Stars({ value, count, size = 16 }: { value: number; count?: number; size?: number }) {
+  const sinDatos = count === 0 || !value;
   return (
-    <span className="inline-flex items-center gap-1 text-sm font-bold">
+    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-sm font-extrabold text-amber-900">
       <Star className="fill-amber-400 text-amber-400" style={{ width: size, height: size }} />
-      {count === 0 || !value ? <span className="text-muted">Nuevo</span> : <>{Number(value).toFixed(1)}{count !== undefined && <span className="font-semibold text-muted">({count})</span>}</>}
+      {sinDatos ? <span className="text-muted">Nuevo</span> : <>{Number(value).toFixed(1)}{count !== undefined && <span className="font-semibold text-muted">({count})</span>}</>}
     </span>
   );
 }
 
+const ICONOS: Record<string, LucideIcon> = { star: Star, medal: Medal, shield: BadgeCheck, sprout: Sprout };
+
 export function Badge({ b }: { b: Insignia }) {
-  return <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold ${b.color}`}>{b.emoji} {b.etiqueta}</span>;
+  const Icon = ICONOS[b.icono] ?? Star;
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold shadow-sm transition hover:scale-105 ${b.color}`}>
+      <Icon className="size-3.5" /> {b.etiqueta}
+    </span>
+  );
 }
 
 export function Badges({ p }: { p: Parameters<typeof insignias>[0] }) {
   return <div className="flex flex-wrap gap-1.5">{insignias(p).map((b) => <Badge key={b.id} b={b} />)}</div>;
 }
 
-export function Vacio({ emoji, titulo, texto, children }: { emoji: string; titulo: string; texto?: string; children?: React.ReactNode }) {
+export function IconBubble({ icon: Icon, className = "", size = "size-12" }: { icon: LucideIcon; className?: string; size?: string }) {
+  return <span className={`grid shrink-0 place-items-center rounded-2xl bg-brand-gradient text-white shadow-lg shadow-orange-300/50 ${size} ${className}`}><Icon className="size-1/2" /></span>;
+}
+
+export function Vacio({ icon: Icon, titulo, texto, children }: { icon: LucideIcon; titulo: string; texto?: string; children?: React.ReactNode }) {
   return (
-    <div className="rounded-3xl border-2 border-dashed border-orange-200 bg-white/60 px-6 py-14 text-center">
-      <div className="animate-float text-6xl">{emoji}</div>
-      <h3 className="mt-3 text-xl font-black">{titulo}</h3>
+    <div className="animate-pop-in rounded-[2rem] border-2 border-dashed border-orange-200 bg-white/70 px-6 py-14 text-center backdrop-blur">
+      <div className="animate-float mx-auto grid size-20 place-items-center rounded-[1.6rem] bg-brand-gradient text-white shadow-xl shadow-orange-300/50"><Icon className="size-9" /></div>
+      <h3 className="mt-4 text-xl font-black">{titulo}</h3>
       {texto && <p className="mx-auto mt-1 max-w-sm text-muted">{texto}</p>}
       {children && <div className="mt-5">{children}</div>}
     </div>
   );
 }
 
-export const btn = "inline-flex items-center justify-center gap-2 rounded-2xl bg-brand px-6 py-3 font-extrabold text-white shadow-lg shadow-orange-300/40 transition hover:-translate-y-0.5 hover:bg-brand-dark active:translate-y-0 disabled:opacity-60";
-export const btnGhost = "inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-brand px-6 py-3 font-extrabold text-brand transition hover:bg-brand-soft";
-export const input = "w-full rounded-2xl border-2 border-orange-100 bg-white px-4 py-3 font-semibold outline-none transition focus:border-brand";
-export const card = "rounded-3xl bg-white shadow-[0_6px_24px_-10px_rgba(120,70,20,0.25)]";
+export const btn = "btn-shine inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-gradient px-6 py-3 font-extrabold text-white shadow-lg shadow-orange-400/40 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-400/50 active:translate-y-0 active:scale-95 disabled:opacity-60";
+export const btnGhost = "inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-brand bg-white/60 px-6 py-3 font-extrabold text-brand backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-brand hover:text-white active:scale-95";
+export const input = "w-full rounded-2xl border-2 border-orange-100 bg-white px-4 py-3 font-semibold outline-none transition duration-200 placeholder:text-stone-400 focus:-translate-y-0.5 focus:border-brand focus:shadow-lg focus:shadow-orange-200/60";
+export const card = "rounded-[2rem] bg-white shadow-[0_10px_30px_-12px_rgba(120,70,20,0.28)]";
 
 const ESTADOS: Record<string, { t: string; c: string }> = {
   abierta: { t: "Abierta", c: "bg-mint-soft text-emerald-800" },

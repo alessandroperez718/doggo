@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Banknote, Clock, MapPin } from "lucide-react";
+import { Banknote, Clock, MapPin, PawPrint } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Photo, Vacio, card } from "@/components/ui";
 import { duracion, fechaCorta, mxn } from "@/lib/utils";
@@ -30,7 +30,7 @@ export function RecientesVivo({ inicial, logueado }: { inicial: Reciente[]; logu
     return () => { supabase.removeChannel(canal); };
   }, [logueado]);
 
-  if (!items.length) return <Vacio emoji="🐾" titulo="Aún no hay solicitudes" texto="Sé el primero en publicar una." />;
+  if (!items.length) return <Vacio icon={PawPrint} titulo="Aún no hay solicitudes" texto="Sé el primero en publicar una." />;
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((s) => (
