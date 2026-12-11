@@ -88,7 +88,7 @@ export function PublicarForm({ mascotas, yo, userId }: { mascotas: Mascota[]; yo
       </div>
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <p className="mb-2 text-sm font-extrabold text-muted">Así se verá:</p>
-        {mascota && <RequestCard s={{ id: "x", titulo: f.titulo || "Tu título aquí", tipo: f.tipo, colonia: f.colonia, fecha_hora: new Date(f.fecha || Date.now()).toISOString(), duracion_min: f.duracion, pago_mxn: f.pago, mascota, dueno: yo }} />}
+        {mascota && <RequestCard s={{ id: "x", titulo: f.titulo || "Tu título aquí", tipo: f.tipo, colonia: f.colonia, fecha_hora: new Date(f.fecha).toISOString(), duracion_min: f.duracion, pago_mxn: f.pago, mascota, dueno: yo }} />}
       </aside>
     </form>
   );

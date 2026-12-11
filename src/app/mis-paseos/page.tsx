@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { Avatar, EstadoPill, Photo, Stars, Vacio, btn, card } from "@/components/ui";
+import { EstadoPill, Photo, Stars, Vacio, btn, card } from "@/components/ui";
 import { Counter } from "@/components/counter";
 import { duracion, fechaCorta, mxn } from "@/lib/utils";
 import type { Mascota, PerfilRating, Resena, Solicitud } from "@/lib/types";

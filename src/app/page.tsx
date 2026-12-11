@@ -20,13 +20,14 @@ const FRASES = [
   "Su deporte favorito: perseguir su propia sombra.",
   "Si ladra es porque te quiere. O por el cartero.",
 ];
+function diaActual() { return Math.floor(Date.now() / 86400000); }
 const MEDALLAS = ["🥇", "🥈", "🥉", "4", "5"];
 
 export default async function Home() {
   const supabase = await createClient();
   const [{ data: { user } }, { data }] = await Promise.all([supabase.auth.getUser(), supabase.rpc("home_publico")]);
   const h = (data ?? { paseos: 0, vecinos: 0, mascotas: 0, recientes: [], destacados: [], perro_del_dia: null }) as Home;
-  const dia = Math.floor(Date.now() / 86400000);
+  const dia = diaActual();
   const perro = h.perro_del_dia;
 
   return (

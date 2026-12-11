@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐶 Doggo
 
-## Getting Started
+Vecinos de la Ciudad de México que pasean y cuidan al perro de otros vecinos. El dueño publica una solicitud (mascota, fecha, hora, duración, colonia y pago **en efectivo**), los vecinos se postulan, el dueño acepta a uno, y al terminar ambos se califican.
 
-First, run the development server:
+- **Sin pagos en la app**: el efectivo se acuerda y se entrega en persona.
+- **Sin direcciones exactas**: solo se muestra la colonia.
 
+## Funciones
+- Registro e inicio de sesión con correo y contraseña. La misma cuenta es dueño y paseador.
+- Mascotas con foto y notas. Solicitudes con vista previa en vivo.
+- Explorar con filtros por colonia y tipo. Las solicitudes nuevas aparecen sin recargar (Realtime).
+- Postulaciones, aceptar con una función SQL atómica, avisos en vivo al postularse y al ser aceptado.
+- Completar, reseñas de 1 a 5 estrellas en ambos sentidos, perfiles con insignias e historial en "Mis paseos".
+- Portada con "Perro del día", paseadores destacados, contadores animados y ranking. Pantalla `/demo` con QR.
+
+## Stack
+Next.js 16 (App Router) · Tailwind CSS 4 · Supabase (Auth, Postgres con RLS, Storage, Realtime) · Vercel.
+
+## Seguridad (RLS en todas las tablas)
+- Solo usuarios con sesión leen solicitudes y perfiles; cada quien modifica solo lo suyo.
+- Las postulaciones solo las ven quien se postuló y el dueño de la solicitud.
+- Nadie se postula a su propia solicitud. Solo el dueño acepta, completa o cancela (funciones `aceptar_postulacion`, `completar_solicitud`, `cancelar_solicitud`).
+- Solo quienes participaron en una solicitud completada pueden reseñarse, una vez cada uno.
+- Fotos en el bucket `fotos`, cada quien sube únicamente a su carpeta.
+
+## Correrlo
 ```bash
+npm install
+cp .env.example .env.local   # URL y clave publicable de tu proyecto Supabase
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Esquema: `supabase/migrations/`. Datos de ejemplo: `supabase/seed.sql`.
+En Supabase, desactiva "Confirm email" (Authentication → Sign In / Providers → Email) para que el registro entre directo.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Cuentas de prueba (contraseña `Doggo2026!`)
+`sofia@doggo.mx`, `diego@doggo.mx`, `valeria@doggo.mx` (paseadora estrella), `mateo@doggo.mx`, `camila@doggo.mx`, `andres@doggo.mx`, `regina@doggo.mx`, `emiliano@doggo.mx`.
