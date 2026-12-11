@@ -65,3 +65,17 @@ export const btn = "inline-flex items-center justify-center gap-2 rounded-2xl bg
 export const btnGhost = "inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-brand px-6 py-3 font-extrabold text-brand transition hover:bg-brand-soft";
 export const input = "w-full rounded-2xl border-2 border-orange-100 bg-white px-4 py-3 font-semibold outline-none transition focus:border-brand";
 export const card = "rounded-3xl bg-white shadow-[0_6px_24px_-10px_rgba(120,70,20,0.25)]";
+
+const ESTADOS: Record<string, { t: string; c: string }> = {
+  abierta: { t: "Abierta", c: "bg-mint-soft text-emerald-800" },
+  asignada: { t: "Asignada", c: "bg-sky-100 text-sky-800" },
+  completada: { t: "Completada", c: "bg-brand-soft text-orange-800" },
+  cancelada: { t: "Cancelada", c: "bg-stone-200 text-stone-600" },
+  pendiente: { t: "Pendiente", c: "bg-amber-100 text-amber-800" },
+  aceptada: { t: "Aceptada", c: "bg-mint-soft text-emerald-800" },
+  rechazada: { t: "Rechazada", c: "bg-stone-200 text-stone-600" },
+};
+export function EstadoPill({ estado }: { estado: string }) {
+  const e = ESTADOS[estado] ?? ESTADOS.abierta;
+  return <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${e.c}`}>{e.t}</span>;
+}

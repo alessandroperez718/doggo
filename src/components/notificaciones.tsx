@@ -1,0 +1,38 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/client";
+
+type Toast = { id: string; mensaje: string; tipo: string; solicitud_id: string | null };
+
+export function Notificaciones() {
+  const [toasts, setToasts] = useState<Toast[]>([]);
+
+  useEffect(() => {
+    const supabase = createClient();
+    let canal: ReturnType<typeof supabase.channel> | null = null;
+    supabase.auth.getUser().then(({ data }) => {
+      if (!data.user) return;
+      canal = supabase.channel("avisos")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "notificaciones", filter: `usuario_id=eq.${data.user.id}` }, (p) => {
+          const t = p.new as Toast;
+          setToasts((prev) => [...prev, t]);
+          setTimeout(() => setToasts((prev) => prev.filter((x) => x.id !== t.id)), 7000);
+        })
+        .subscribe();
+    });
+    return () => { if (canal) supabase.removeChannel(canal); };
+  }, []);
+
+  return (
+    <div className="pointer-events-none fixed inset-x-0 top-3 z-50 flex flex-col items-center gap-2 px-3">
+      {toasts.map((t) => (
+        <Link key={t.id} href={t.solicitud_id ? `/solicitud/${t.solicitud_id}` : "/mis-paseos"}
+          className="animate-pop-in pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl bg-ink px-5 py-3 font-bold text-white shadow-2xl">
+          <span className="text-2xl">{t.tipo === "aceptado" ? "🎉" : t.tipo === "postulacion" ? "🙋" : "🔔"}</span>
+          <span>{t.mensaje}</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
