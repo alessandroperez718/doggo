@@ -6,6 +6,7 @@ import { Avatar, Badges, IconBubble, Photo, Stars, btn, card } from "@/component
 import { Counter } from "@/components/counter";
 import { Reveal } from "@/components/reveal";
 import { RecientesVivo, type Reciente } from "@/components/recientes-vivo";
+import { CarruselResenas, type ResenaPublica } from "@/components/carrusel-resenas";
 
 type Destacado = { id: string; nombre: string; colonia: string; foto_url: string | null; promedio: number; total_resenas: number; paseos_completados: number };
 type Home = {
@@ -33,7 +34,8 @@ function diaActual() { return Math.floor(Date.now() / 86400000); }
 
 export default async function Home() {
   const supabase = await createClient();
-  const [{ data: { user } }, { data }] = await Promise.all([supabase.auth.getUser(), supabase.rpc("home_publico")]);
+  const [{ data: { user } }, { data }, { data: resenasData }] = await Promise.all([supabase.auth.getUser(), supabase.rpc("home_publico"), supabase.rpc("resenas_publicas")]);
+  const resenas = (resenasData ?? []) as ResenaPublica[];
   const h = (data ?? { paseos: 0, vecinos: 0, mascotas: 0, recientes: [], destacados: [], perro_del_dia: null }) as Home;
   const dia = diaActual();
   const perro = h.perro_del_dia;
@@ -161,6 +163,19 @@ export default async function Home() {
         <RecientesVivo inicial={h.recientes} logueado={!!user} />
         <div className="text-center"><Link href={user ? "/explorar" : "/registro"} className={btn}>Ver todas <ArrowRight className="size-5" /></Link></div>
       </section>
+
+      {/* reseñas */}
+      {resenas.length >= 3 && (
+        <section className="space-y-6">
+          <Reveal>
+            <div className="mx-auto max-w-6xl px-5 text-center">
+              <h2 className="text-4xl font-black md:text-5xl">Lo que dicen <span className="text-gradient">los vecinos</span></h2>
+              <p className="mt-2 text-lg text-muted">Reseñas reales de paseos reales.</p>
+            </div>
+          </Reveal>
+          <CarruselResenas resenas={resenas} />
+        </section>
+      )}
 
       {/* ranking */}
       {h.destacados.length > 0 && (
